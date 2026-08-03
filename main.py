@@ -125,7 +125,7 @@ class ExactXMLConverter:
 
         # Rij 0: Dagboek, Boekingnr., Valuta
         ttk.Label(frame, text="Dagboek:").grid(row=0, column=0, sticky=tk.E, padx=(0, 4), pady=2)
-        self.journal_var = tk.StringVar()
+        self.journal_var = tk.StringVar(value='80')
         ttk.Entry(frame, textvariable=self.journal_var, width=8).grid(row=0, column=1, sticky=tk.W, padx=(0, 16))
 
         ttk.Label(frame, text="Boekingnr.:").grid(row=0, column=2, sticky=tk.E, padx=(0, 4))
@@ -146,7 +146,8 @@ class ExactXMLConverter:
                   font=('Segoe UI', 8)).pack(side=tk.LEFT)
 
         ttk.Label(frame, text="Boekjaar:").grid(row=1, column=2, sticky=tk.E, padx=(0, 4))
-        self.finyear_var = tk.StringVar()
+        import datetime
+        self.finyear_var = tk.StringVar(value=str(datetime.date.today().year))
         ttk.Entry(frame, textvariable=self.finyear_var, width=6).grid(row=1, column=3, sticky=tk.W, padx=(0, 16))
 
         ttk.Label(frame, text="Periode:").grid(row=1, column=4, sticky=tk.E, padx=(0, 4))
@@ -161,7 +162,7 @@ class ExactXMLConverter:
         )
 
         ttk.Label(frame, text="Afr.rekening:").grid(row=2, column=4, sticky=tk.E, padx=(0, 4))
-        self.rounding_var = tk.StringVar()
+        self.rounding_var = tk.StringVar(value='4015')
         ttk.Entry(frame, textvariable=self.rounding_var, width=10).grid(row=2, column=5, sticky=tk.W)
 
     def _build_result_section(self):
