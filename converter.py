@@ -296,11 +296,6 @@ def convert_to_xml(df: pd.DataFrame, rounding_account: str = '',
         ET.SubElement(trans, 'Journal').set('code', str(first['journal']).strip())
         _add_text(trans, 'Date', _parse_date(first['headerdate']))
 
-        if 'finyear' in df.columns and not _is_empty(first.get('finyear')):
-            _add_text(trans, 'FinYear', str(int(float(str(first['finyear']).strip()))))
-        if 'finperiod' in df.columns and not _is_empty(first.get('finperiod')):
-            _add_text(trans, 'FinPeriod', str(int(float(str(first['finperiod']).strip()))))
-
         if 'headerdescription' in df.columns and not _is_empty(first.get('headerdescription')):
             _add_text(trans, 'Description', str(first['headerdescription']).strip())
 
